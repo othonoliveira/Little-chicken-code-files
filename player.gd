@@ -16,7 +16,6 @@ var hurt = false
 var health = 8
 var item
 var strength = 0
-#signal health_change(value)
 
 func _ready():
 	animationTree.active = true
@@ -83,7 +82,6 @@ func player_movement(delta):
 
 func take_damage(enemy):
 	health -= 1
-	print(health)
 	var hit_direction = Vector2(position.x - enemy.x, position.y - enemy.y)
 	velocity -= hit_direction.normalized() * 300
 	hurt = true
