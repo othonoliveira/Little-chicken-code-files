@@ -50,7 +50,3 @@ stateDiagram-v2
 ## Notes
 
 This was built under game jam time limits, so some parts are rough and I would refactor them given more time. For example, the player controller handles input, combat and inventory in one script, and the boss uses a hard-coded summon position.
-
-## Contact
-
-Othon Oliveira, Fortaleza, Brazil
