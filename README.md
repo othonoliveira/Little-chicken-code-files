@@ -41,7 +41,7 @@ stateDiagram-v2
 
 `boss.gd` also triggers a **Summoning** state and a **Death** state. Their scripts are not in this repository.
 
-## What I would point a reviewer to
+## What each file does
 
 - **`StateMachine.gd` and the four state scripts**: a short example of keeping behaviour in separate state nodes.
 - **`boss.gd`**: a phase change (summon, then invincible, then back to chasing) driven by a property setter on `health`.
