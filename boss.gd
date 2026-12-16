@@ -11,6 +11,7 @@ var summon = true
 var invensible = false
 var alive = true
 var DEF = 0
+var summon_offset = 1908
 
 var health = 20:
 	set(value):
@@ -28,7 +29,7 @@ func _process(delta):
 		is_summoning = false
 		invensible = false
 	if health == 12 && summon:
-		movement_vector = Vector2(position.x - 250, position.y + 1908)
+		movement_vector = Vector2(position.x - 250, position.y + summon_offset)
 		find_child('StateMachine').change_state('Summoning')
 		invensible = true
 		summon = false
