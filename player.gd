@@ -16,7 +16,6 @@ var hurt = false
 var health = 8
 var item
 var strength = 0
-#signal health_change(value)
 
 func _ready():
 	animationTree.active = true
@@ -83,13 +82,11 @@ func player_movement(delta):
 
 func take_damage(enemy):
 	health -= 1
-	print(health)
 	var hit_direction = Vector2(position.x - enemy.x, position.y - enemy.y)
 	velocity -= hit_direction.normalized() * 300
 	hurt = true
 	$DamageTimer.start()
 	$playerHit.play()
-	#emit_signal("health_change", health)
 
 func _on_animation_tree_animation_finished(anim_name):
 	if anim_name.contains('hit'):
@@ -99,14 +96,12 @@ func _on_animation_tree_animation_finished(anim_name):
 func _on_damage_timer_timeout():
 	hurt = false
 
-# Show inventory menu on "I" pressed
 func _input(event):
 	if event.is_action_pressed("ui_inventory"):
 		inventory_ui.visible = !inventory_ui.visible
 		paused = !paused
 		get_tree().paused = !get_tree().paused
 
-# Apply the effect of the item (if possible)
 func apply_item_effect(item):
 	match item["effect"]:
 		"speed":
